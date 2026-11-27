@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Turkish_Corporate_Distress_Audit_Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0adbd588-7cc2-4de2-a752-e8860ee5d240"
+  }
+}

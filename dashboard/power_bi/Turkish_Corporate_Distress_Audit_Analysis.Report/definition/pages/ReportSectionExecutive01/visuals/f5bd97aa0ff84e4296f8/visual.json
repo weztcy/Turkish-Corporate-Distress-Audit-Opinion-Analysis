@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f5bd97aa0ff84e4296f8",
+  "position": {
+    "x": 18,
+    "y": 926,
+    "z": 16000,
+    "height": 142,
+    "width": 1236,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Temuan Utama & Rekomendasi Strategis",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "10.5pt",
+                      "color": "#38BDF8",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Eskalasi Risiko 4,9×: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#F8FAFC",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "Laporan Risiko Tinggi (3/3) mencatat rasio Non-Olumlu 24,57% vs 5,02% pada Sehat (p = 5,03e-112); ekuitas negatif melonjakkan risiko menjadi 58,82% (vs 8,59%).",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#CBD5E1",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Sinyal Dini Tahun Berikutnya & Jeda Pelaporan: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#F8FAFC",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "Emiten distres pada tahun t memiliki peluang 18,76% menerima opini Non-Olumlu pada t+1 (2,97× lebih tinggi); jeda pelaporan lebih lambat +11 hari (median 62 vs 51 hari).",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#CBD5E1",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Kesenjangan Auditor & Aksi: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#F8FAFC",
+                      "fontFamily": "Segoe UI"
+                    }
+                  },
+                  {
+                    "value": "Non-Big 4 mencatat opini Non-Olumlu 13,81% vs Big 4 4,97%. Prioritaskan penyaringan otomatis pada emiten ≥2 sinyal distres, ekuitas negatif, dan keterlambatan rilis >60 hari.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#CBD5E1",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E293B'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

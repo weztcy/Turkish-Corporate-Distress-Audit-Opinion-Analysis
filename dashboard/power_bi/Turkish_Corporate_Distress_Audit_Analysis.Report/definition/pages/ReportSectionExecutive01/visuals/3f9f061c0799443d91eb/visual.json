@@ -1,0 +1,268 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3f9f061c0799443d91eb",
+  "position": {
+    "x": 1168,
+    "y": 570,
+    "z": 15000,
+    "height": 344,
+    "width": 734,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Company_Code"
+                }
+              },
+              "queryRef": "dim_company.Company_Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Company_Name"
+                }
+              },
+              "queryRef": "dim_company.Company_Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_distress_audit"
+                    }
+                  },
+                  "Property": "Laporan Diaudit"
+                }
+              },
+              "queryRef": "fact_financial_distress_audit.Laporan Diaudit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_distress_audit"
+                    }
+                  },
+                  "Property": "Laporan Non-Olumlu"
+                }
+              },
+              "queryRef": "fact_financial_distress_audit.Laporan Non-Olumlu"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_distress_audit"
+                    }
+                  },
+                  "Property": "Rasio Opini Non-Olumlu (%)"
+                }
+              },
+              "queryRef": "fact_financial_distress_audit.Rasio Opini Non-Olumlu (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_financial_distress_audit"
+                    }
+                  },
+                  "Property": "Median Altman Z"
+                }
+              },
+              "queryRef": "fact_financial_distress_audit.Median Altman Z"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_financial_distress_audit"
+                  }
+                },
+                "Property": "Laporan Non-Olumlu"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "gridVertical": { "expr": { "Literal": { "Value": "true" } } },
+            "gridVerticalColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#1E293B'" } } } } },
+            "gridHorizontal": { "expr": { "Literal": { "Value": "true" } } },
+            "gridHorizontalColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#1E293B'" } } } } },
+            "outlineColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#1E293B'" } } } } },
+            "rowPadding": { "expr": { "Literal": { "Value": "3D" } } }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#CBD5E1'" } } } } },
+            "backColor": { "solid": { "color": { "expr": { "Literal": { "Value": "'#1E293B'" } } } } },
+            "fontSize": { "expr": { "Literal": { "Value": "9D" } } }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": { "solid": { "color": { "expr": { "Literal": { "Value": "'#E2E8F0'" } } } } },
+            "backColorPrimary": { "solid": { "color": { "expr": { "Literal": { "Value": "'#111827'" } } } } },
+            "fontColorSecondary": { "solid": { "color": { "expr": { "Literal": { "Value": "'#CBD5E1'" } } } } },
+            "backColorSecondary": { "solid": { "color": { "expr": { "Literal": { "Value": "'#0F172A'" } } } } },
+            "fontSize": { "expr": { "Literal": { "Value": "9D" } } }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": { "expr": { "Literal": { "Value": "false" } } }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Emiten dengan Frekuensi Opini Non-Olumlu Tertinggi'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#111827'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E293B'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

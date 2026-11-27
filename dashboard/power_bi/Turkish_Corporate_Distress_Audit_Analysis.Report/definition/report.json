@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "theme_dark_executive.json",
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "theme_dark_executive.json",
+          "path": "theme_dark_executive.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "linguisticSchemaSyncVersion": 2
+}

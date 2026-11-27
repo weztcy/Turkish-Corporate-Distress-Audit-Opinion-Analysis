@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../Turkish_Corporate_Distress_Audit_Analysis.SemanticModel"
+    },
+    "byConnection": null
+  }
+}
