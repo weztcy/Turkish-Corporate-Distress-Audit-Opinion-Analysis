@@ -70,7 +70,7 @@ The analysis follows the 10-stage Data Analytics workflow, with each stage docum
 
 ## Data Cleaning
 
-Raw disclosure exports exhibited critical structural anomalies—most notably a `+55.6%` row inflation caused by multiple KAP `notification_id` attachments per company-period (`46,418` rows across `29,832` unique `(Company_Code, Donem)` keys) and `17,052` infinite (`±inf`) ratio cells produced by zero denominators. Automated cleaning in [04_clean_and_transform.py](script/04_clean_and_transform.py) resolves all integrity issues while keeping raw CSV files immutable.
+Raw disclosure exports exhibited critical structural anomalies—most notably a `+55.6%` row inflation caused by multiple KAP `notification_id` attachments per company-period (`46,418` rows across `29,832` unique `(Company_Code, Donem)` keys) and `17,052` infinite (`±inf`) ratio cells produced by zero denominators. Automated cleaning in [04_clean_and_transform.py](scripts/04_clean_and_transform.py) resolves all integrity issues while keeping raw CSV files immutable.
 
 | Quality Issue | Raw Scope | Cleaning Treatment | Post-Cleaning Result |
 |---|---|---|---|
@@ -106,7 +106,7 @@ Cleaned records were enriched with `L_Model_Skoru` (`23,064` matched rows for `2
 
 ## Statistical Analysis
 
-Because corporate financial ratios exhibit severe right-skewness and heavy tails (e.g., `Altman_Z_Score` `mean = 9.79` vs `median = 1.89`), hypothesis testing in [05_eda_and_analysis.py](script/05_eda_and_analysis.py) relies on two-sided **Mann-Whitney U** tests with rank-biserial correlation effect sizes ($r$), **Chi-Square ($\chi^2$)** tests of independence with Cramér's $V$, **Spearman rank correlations**, and **annual lead-lag ($t \rightarrow t+1$)** transition checks across `12,286` audited observations (`11,077` `Olumlu` vs `1,209` `Non-Olumlu`).
+Because corporate financial ratios exhibit severe right-skewness and heavy tails (e.g., `Altman_Z_Score` `mean = 9.79` vs `median = 1.89`), hypothesis testing in [05_eda_and_analysis.py](scripts/05_eda_and_analysis.py) relies on two-sided **Mann-Whitney U** tests with rank-biserial correlation effect sizes ($r$), **Chi-Square ($\chi^2$)** tests of independence with Cramér's $V$, **Spearman rank correlations**, and **annual lead-lag ($t \rightarrow t+1$)** transition checks across `12,286` audited observations (`11,077` `Olumlu` vs `1,209` `Non-Olumlu`).
 
 | Indicator / Hypothesis Test | `Olumlu` Median (`n=11,077`) | `Non-Olumlu` Median (`n=1,209`) | Test Statistic | `p-value` | Effect Size |
 |---|---|---|---|---|---|
@@ -120,7 +120,7 @@ Because corporate financial ratios exhibit severe right-skewness and heavy tails
 | `Auditor_Tier` (`Big 4` vs `Non-Big 4`) ($\chi^2$) | `4.97%` (`Big 4`) | `13.81%` (`Non-Big 4`) | `chi2 = 266.57` | `6.36e-60` | `V = 0.1473` |
 
 ```python
-# Non-parametric separation & rank-biserial effect size (script/05_eda_and_analysis.py)
+# Non-parametric separation & rank-biserial effect size (scripts/05_eda_and_analysis.py)
 u_stat, p_val = stats.mannwhitneyu(s1, s2, alternative="two-sided")
 n1, n2 = len(s1), len(s2)
 rbc = 1 - (2 * u_stat) / (n1 * n2)
@@ -326,7 +326,7 @@ The executive presentation summarizes the end-to-end analytical story across 15 
 
 ## Reproducibility & Execution
 
-All profiling, cleaning, Star Schema transformation, and statistical testing scripts reside in `script/`, while the native Power BI project resides in `dashboard/power_bi/`. Note that the cleaned Star Schema tables (`fact_financial_distress_audit.csv`, `dim_company.csv`, `dim_period.csv`, `dim_auditor.csv`) are included in `dataset/` so you can run the statistical analysis and open the Power BI dashboard immediately without needing the gitignored `75.34 MB` raw source CSV.
+All profiling, cleaning, Star Schema transformation, and statistical testing scripts reside in `scripts/`, while the native Power BI project resides in `dashboard/power_bi/`. Note that the cleaned Star Schema tables (`fact_financial_distress_audit.csv`, `dim_company.csv`, `dim_period.csv`, `dim_auditor.csv`) are included in `dataset/` so you can run the statistical analysis and open the Power BI dashboard immediately without needing the gitignored `75.34 MB` raw source CSV.
 
 1. **Install Python Dependencies:** Ensure Python `3.10+` is installed with `pandas`, `numpy`, and `scipy`:
    ```bash
@@ -334,14 +334,14 @@ All profiling, cleaning, Star Schema transformation, and statistical testing scr
    ```
 2. **Run Statistical Analysis on the Included Star Schema CSVs:** Execute Stage 6 & 7 EDA and non-parametric hypothesis tests directly against `dataset/fact_financial_distress_audit.csv`:
    ```bash
-   python script/05_eda_and_analysis.py
+   python scripts/05_eda_and_analysis.py
    ```
 3. **Re-Run Full Raw ETL Pipeline *(Requires Both Raw CSVs Locally)*:** If both raw CSVs (`financial_data.csv` and `financial_data_ratios_scores_and_audit_opinions.csv`) are placed in `dataset/`, reproduce profiling and Star Schema generation end-to-end:
    ```bash
-   python script/01_profile_datasets.py
-   python script/02_deep_profile.py
-   python script/03_profile_anomalies.py
-   python script/04_clean_and_transform.py
+   python scripts/01_profile_datasets.py
+   python scripts/02_deep_profile.py
+   python scripts/03_profile_anomalies.py
+   python scripts/04_clean_and_transform.py
    ```
 4. **Open & Refresh the Power BI Dashboard:** Open `dashboard/power_bi/Turkish_Corporate_Distress_Audit_Analysis.pbip` in **Microsoft Power BI Desktop** (`File -> Open`), update the local CSV folder path in Power Query if moving directories, and click **Refresh** to inspect all 15 DAX measures and interactive slicers.
 
