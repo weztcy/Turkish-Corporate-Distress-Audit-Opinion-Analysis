@@ -190,7 +190,6 @@ The dashboard canvas places global context headers and four interactive dropdown
 
 **Deliverable & Live Access:**
 - **Power BI Project File:** [Turkish_Corporate_Distress_Audit_Analysis.pbip](dashboard/power_bi/Turkish_Corporate_Distress_Audit_Analysis.pbip)
-- **PBIP Generator Script:** [generate_pbip.py](dashboard/power_bi/generate_pbip.py)
 - **Dark Executive Theme:** [theme_dark_executive.json](dashboard/power_bi/theme_dark_executive.json)
 - **Dashboard Export (16:9 PNG):** [dashboard_power_bi_16x9.png](dashboard/exports/dashboard_power_bi_16x9.png)
 
